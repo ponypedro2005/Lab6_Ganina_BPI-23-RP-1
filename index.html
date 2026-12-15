@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Безопасная доска комментариев</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <p class="eyebrow">Практическая работа № 6</p>
+      <h1>Доска комментариев</h1>
+      <p class="subtitle">Оставьте сообщение — ваше мнение важно.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Новый комментарий</h2>
+      <form id="comment-form" novalidate>
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" minlength="2" maxlength="30"
+                 autocomplete="name" placeholder="Как вас зовут?" required>
+          <small>От 2 до 30 символов.</small>
+        </div>
+        <div class="field">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="4" maxlength="200"
+                    placeholder="Напишите ваш комментарий..." required></textarea>
+          <small>От 1 до 200 символов (пробелы по краям не учитываются).</small>
+        </div>
+        <p id="form-message" class="message" role="alert" aria-live="polite"></p>
+        <button type="submit" class="submit-button">Добавить комментарий</button>
+      </form>
+    </section>
+
+    <section class="comments-section" aria-labelledby="comments-title">
+      <div class="section-heading">
+        <h2 id="comments-title">Комментарии</h2>
+        <span class="counter">Всего: <strong id="comment-count">0</strong></span>
+      </div>
+      <ol id="comments-list" class="comments-list" aria-live="polite">
+        <li id="empty-state" class="empty-state">Пока комментариев нет. Будьте первым!</li>
+      </ol>
+    </section>
+    <footer>Безопасная доска комментариев · Ганина Елизавета</footer>
+  </main>
+</body>
+</html>
